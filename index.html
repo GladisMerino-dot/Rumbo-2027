@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rumbo &amp; Gracia — Ordena tu vida, fortalece tu fe, alcanza tus metas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1E3A5F;
+      --primary-light: #2A4F7F;
+      --sage: #5B8A72;
+      --sage-light: #EAF2EE;
+      --cream: #F8F6F2;
+      --gold: #C8A24A;
+      --gold-light: #FAF4E6;
+      --surface: #FFFFFF;
+      --text: #1F2933;
+      --muted: #64748B;
+      --border: #E5E0D8;
+      --danger: #B84A4A;
+      --danger-light: #FCEEEE;
+      --warn: #B7791F;
+      --warn-light: #FEF5E7;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(30, 58, 95, 0.06);
+      --shadow-sm: 0 2px 8px rgba(30, 58, 95, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 86px;
+    }
+
+    h1, h2, h3, h4 { color: var(--primary); letter-spacing: -0.02em; }
+    .serif { font-family: 'Lora', Georgia, Cambria, serif; }
+
+    /* Layout */
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 260px;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), #DFC178);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .brand-text p {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 2px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+    }
+
+    .nav-btn.active {
+      background: #FFFFFF;
+      color: var(--primary);
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-icon {
+      font-size: 17px;
+      width: 22px;
+      text-align: center;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 28px 32px;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Mobile Bottom Nav */
+    .mobile-header {
+      display: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 14px 18px;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 6px 4px 8px;
+      justify-content: space-around;
+      z-index: 40;
+      box-shadow: 0 -4px 16px rgba(30, 58, 95, 0.08);
+    }
+
+    .mobile-nav button {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 6px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .mobile-nav button.active {
+      color: var(--primary);
+      font-weight: 700;
+      background: var(--cream);
+    }
+
+    /* Sections */
+    .tab-section { display: none; animation: fadeIn 0.22s ease; }
+    .tab-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Headers */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .section-header h2 {
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    /* Verse Card */
+    .verse-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, var(--gold-light) 100%);
+      border: 1px solid rgba(200, 162, 74, 0.38);
+      border-left: 5px solid var(--gold);
+      position: relative;
+    }
+
+    .verse-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .verse-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(200, 162, 74, 0.16);
+      color: #8A6A1F;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .verse-text {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.65;
+      color: var(--primary);
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+
+    .verse-ref {
+      font-size: 14px;
+      font-weight: 700;
+      color: #8A6A1F;
+      margin-bottom: 16px;
+    }
+
+    .verse-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-top: 10px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #E9E5DC;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--sage);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill.gold { background: var(--gold); }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #FFFFFF;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--primary-light); }
+
+    .btn-sage {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+    .btn-sage:hover { filter: brightness(0.94); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #FFFFFF;
+    }
+    .btn-gold:hover { filter: brightness(0.94); }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--cream); }
+
+    .btn-danger {
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+    .btn-danger:hover { background: #F8DDDD; }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* Task Items */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FFFFFF;
+      transition: all 0.18s ease;
+    }
+
+    .task-item.completed {
+      background: var(--sage-light);
+      border-color: rgba(91, 138, 114, 0.35);
+    }
+
+    .task-check {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--sage);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-body { flex: 1; min-width: 0; }
+
+    .task-title {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .task-item.completed .task-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .task-notes {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .task-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .tag-cat { background: #EEF2F6; color: var(--primary); }
+    .tag-Alta { background: var(--danger-light); color: var(--danger); }
+    .tag-Media { background: var(--warn-light); color: var(--warn); }
+    .tag-Baja { background: var(--sage-light); color: var(--sage); }
+
+    /* Weekly Grid */
+    .week-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .day-col {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .day-col.today {
+      border-color: var(--gold);
+      box-shadow: 0 4px 14px rgba(200, 162, 74, 0.16);
+    }
+
+    .day-col-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .day-col-title { font-weight: 700; color: var(--primary); font-size: 14px; }
+    .day-col-date { font-size: 12px; color: var(--muted); }
+
+    .mini-task {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: var(--cream);
+    }
+
+    .mini-task.done {
+      background: var(--sage-light);
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Calendar */
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-weekday {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 6px 0;
+      text-transform: uppercase;
+    }
+
+    .cal-day {
+      aspect-ratio: 1 / 0.92;
+      min-height: 62px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      background: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.15s ease;
+    }
+
+    .cal-day:hover { border-color: var(--primary); background: var(--cream); }
+    .cal-day.empty { background: transparent; border: none; cursor: default; }
+    .cal-day.today { border: 2px solid var(--gold); background: var(--gold-light); }
+    .cal-day-num { font-size: 13px; font-weight: 600; color: var(--primary); }
+
+    .cal-dots {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .cal-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .cal-dot.done { background: var(--sage); }
+
+    /* Goals */
+    .goal-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .goal-prayer {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--sage);
+      background: var(--sage-light);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border-left: 3px solid var(--sage);
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .range-row input[type="range"] {
+      padding: 0;
+      border: none;
+      box-shadow: none;
+      accent-color: var(--sage);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 60;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal {
+      background: #FFFFFF;
+      border-radius: 18px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      z-index: 80;
+      display: none;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .sidebar { display: none; }
+      .mobile-header { display: flex; }
+      .mobile-nav { display: flex; }
+      .main-content { padding: 18px 14px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .week-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .stat-num { font-size: 20px; }
+      .cal-day { min-height: 48px; padding: 4px; }
+      .verse-text { font-size: 16.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Top Header -->
+  <header class="mobile-header">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="brand-mark" style="width:34px;height:34px;font-size:14px;">R&amp;G</div>
+      <div>
+        <div style="font-weight:700;font-size:15px;line-height:1.1;">Rumbo &amp; Gracia</div>
+        <div style="font-size:10px;opacity:0.8;">Ordena tu vida · Fortalece tu fe</div>
+      </div>
+    </div>
+    <button class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:#fff;" onclick="switchTab('ajustes')">⚙️</button>
+  </header>
+
+  <div class="app-container">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">R&amp;G</div>
+        <div class="brand-text">
+          <h1>Rumbo &amp; Gracia</h1>
+          <p>Ordena tu vida, fortalece tu fe, alcanza tus metas</p>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-tab="inicio" onclick="switchTab('inicio')">
+          <span class="nav-icon">☀️</span> Plan Diario
+        </button>
+        <button class="nav-btn" data-tab="semanal" onclick="switchTab('semanal')">
+          <span class="nav-icon">📋</span> Semanal
+        </button>
+        <button class="nav-btn" data-tab="mensual" onclick="switchTab('mensual')">
+          <span class="nav-icon">📅</span> Plan Mensual
+        </button>
+        <button class="nav-btn" data-tab="objetivos" onclick="switchTab('objetivos')">
+          <span class="nav-icon">🎯</span> Objetivos en Fe
+        </button>
+        <button class="nav-btn" data-tab="ajustes" onclick="switchTab('ajustes')">
+          <span class="nav-icon">⚙️</span> Ajustes y Respaldo
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p style="font-family:'Lora',serif;font-style:italic;margin-bottom:4px;">"Encomienda a Jehová tus obras, y tus pensamientos serán afirmados."</p>
+        <span style="color:#DFC178;font-weight:600;">Proverbios 16:3</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- 1. PANEL DE INICIO / PLAN DIARIO -->
+      <section id="tab-inicio" class="tab-section active">
+        <div class="section-header">
+          <div>
+            <h2 id="greeting-text">¡Buen día!</h2>
+            <p class="section-subtitle" id="current-date-text"></p>
+          </div>
+          <div style="text-align:right;">
+            <span class="tag tag-cat" id="today-summary-badge">0 / 0 completadas</span>
+          </div>
+        </div>
+
+        <!-- Versículo del Día -->
+        <div class="card verse-card">
+          <div class="verse-top">
+            <span class="verse-badge" id="verse-category-badge">✦ Fe</span>
+            <span style="font-size:12px;color:var(--muted);font-weight:500;">Versículo del Día</span>
+          </div>
+          <p class="verse-text" id="verse-text"></p>
+          <div class="verse-ref" id="verse-ref"></div>
+          <div class="verse-controls">
+            <select id="verse-filter" onchange="filterVerseByCategory()" style="width:auto;min-width:190px;">
+              <option value="Todas">Todas las categorías (35)</option>
+              <option value="Fidelidad">Fidelidad</option>
+              <option value="Provisión">Provisión</option>
+              <option value="Alcance de metas">Alcance de metas</option>
+              <option value="Dependencia de Dios">Dependencia de Dios</option>
+              <option value="Autoestima">Autoestima</option>
+              <option value="Valores">Valores</option>
+              <option value="Fe">Fe</option>
+            </select>
+            <button class="btn btn-gold btn-sm" onclick="nextRandomVerse()">↻ Nuevo versículo</button>
+          </div>
+        </div>
+
+        <!-- Progreso Diario -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <h3>Tu progreso de hoy</h3>
+            <span id="daily-pct-label" style="font-weight:800;font-size:18px;color:var(--sage);">0%</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar">
+              <div class="progress-fill" id="daily-progress-fill" style="width:0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario Rápido -->
+        <div class="card">
+          <h3 style="margin-bottom:14px;">➕ Agregar actividad diaria</h3>
+          <form id="task-form" onsubmit="handleTaskSubmit(event)">
+            <input type="hidden" id="edit-task-id" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="task-title">Título *</label>
+                <input type="text" id="task-title" placeholder="Ej. Devocional matutino" required />
+              </div>
+              <div class="form-group">
+                <label for="task-date">Fecha</label>
+                <input type="date" id="task-date" required />
+              </div>
+              <div class="form-group">
+                <label for="task-time">Hora</label>
+                <input type="time" id="task-time" />
+              </div>
+              <div class="form-group">
+                <label for="task-category">Categoría</label>
+                <select id="task-category">
+                  <option value="Personal">Personal</option>
+                  <option value="Trabajo/Negocio">Trabajo/Negocio</option>
+                  <option value="Familia">Familia</option>
+                  <option value="Salud">Salud</option>
+                  <option value="Espiritual">Espiritual</option>
+                  <option value="Finanzas">Finanzas</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="task-priority">Prioridad</label>
+                <select id="task-priority">
+                  <option value="Alta">Alta</option>
+                  <option value="Media" selected>Media</option>
+                  <option value="Baja">Baja</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="task-notes">Notas (opcional)</label>
+                <input type="text" id="task-notes" placeholder="Detalles o recordatorio breve..." />
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:14px;">
+              <button type="submit" class="btn btn-primary" id="task-submit-btn">Guardar actividad</button>
+              <button type="button" class="btn btn-outline" id="task-cancel-btn" style="display:none;" onclick="cancelEditTask()">Cancelar</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Lista de Actividades de Hoy -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+            <h3>Actividades de hoy</h3>
+            <span style="font-size:12.5px;color:var(--muted);" id="today-filter-note">Ordenadas por hora y prioridad</span>
+          </div>
+          <div id="today-tasks-list" class="task-list"></div>
+        </div>
+      </section>
+
+      <!-- 2. PROGRAMACIÓN SEMANAL -->
+      <section id="tab-semanal" class="tab-section">
+        <div class="section-header">
+          <div>
+            <h2>Programación Semanal</h2>
+            <p class="section-subtitle" id="week-range-label"></p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="shiftWeek(-1)">← Anterior</button>
+            <button class="btn btn-outline btn-sm" onclick="resetWeek()">Hoy</button>
+            <button class="btn btn-outline btn-sm" onclick="shiftWeek(1)">Siguiente →</button>
+          </div>
+        </div>
+
+        <div class="week-stats">
+          <div class="stat-box">
+            <div class="stat-num" id="week-total-count">0</div>
+            <div class="stat-label">Total Semana</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" style="color:var(--sage);" id="week-done-count">0</div>
+            <div class="stat-label">Completadas</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" style="color:var(--gold);" id="week-pending-count">0</div>
+            <div class="stat-label">Pendientes</div>
+          </div>
+        </div>
+
+        <div id="week-grid" class="week-grid"></div>
+      </section>
+
+      <!-- 3. PLAN MENSUAL -->
+      <section id="tab-mensual" class="tab-section">
+        <div class="section-header">
+          <div>
+            <h2>Plan Mensual</h2>
+            <p class="section-subtitle">Haz clic en cualquier día para ver o agregar actividades</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cal-header">
+            <button class="btn btn-outline btn-sm" onclick="shiftMonth(-1)">← Mes anterior</button>
+            <h3 id="cal-month-title" style="text-transform:capitalize;font-size:20px;"></h3>
+            <button class="btn btn-outline btn-sm" onclick="shiftMonth(1)">Mes siguiente →</button>
+          </div>
+
+          <div class="cal-grid">
+            <div class="cal-weekday">Lun</div>
+            <div class="cal-weekday">Mar</div>
+            <div class="cal-weekday">Mié</div>
+            <div class="cal-weekday">Jue</div>
+            <div class="cal-weekday">Vie</div>
+            <div class="cal-weekday">Sáb</div>
+            <div class="cal-weekday">Dom</div>
+          </div>
+          <div class="cal-grid" id="cal-days-grid" style="margin-top:6px;"></div>
+
+          <div style="display:flex;gap:16px;margin-top:16px;font-size:12px;color:var(--muted);">
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span class="cal-dot"></span> Pendiente</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span class="cal-dot done"></span> Completada</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. OBJETIVOS EN FE -->
+      <section id="tab-objetivos" class="tab-section">
+        <div class="section-header">
+          <div>
+            <h2>Objetivos en Fe</h2>
+            <p class="section-subtitle">Monitorea tus metas en las 5 áreas clave de tu vida</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:14px;">➕ Nuevo objetivo en fe</h3>
+          <form id="goal-form" onsubmit="handleGoalSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="goal-title">Título del objetivo *</label>
+                <input type="text" id="goal-title" placeholder="Ej. Ahorrar fondo de emergencia" required />
+              </div>
+              <div class="form-group">
+                <label for="goal-area">Área de vida</label>
+                <select id="goal-area">
+                  <option value="Espiritual">Espiritual</option>
+                  <option value="Finanzas">Finanzas</option>
+                  <option value="Salud">Salud</option>
+                  <option value="Familia/Relaciones">Familia/Relaciones</option>
+                  <option value="Proyectos/Trabajo">Proyectos/Trabajo</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="goal-date">Fecha meta</label>
+                <input type="date" id="goal-date" required />
+              </div>
+              <div class="form-group full">
+                <label for="goal-prayer">Oración o declaración de fe asociada</label>
+                <textarea id="goal-prayer" rows="2" placeholder="Ej. Señor, dame sabiduría y disciplina para administrar fielmente lo que me confías."></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-sage" style="margin-top:12px;">Guardar objetivo</button>
+          </form>
+        </div>
+
+        <div id="goals-grid" class="grid-2"></div>
+      </section>
+
+      <!-- 5. AJUSTES Y RESPALDO -->
+      <section id="tab-ajustes" class="tab-section">
+        <div class="section-header">
+          <div>
+            <h2>Ajustes y Respaldo</h2>
+            <p class="section-subtitle">Personaliza tu experiencia y protege tus datos</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:10px;">👤 Personalización</h3>
+            <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px;">Escribe tu nombre para que <strong>Rumbo &amp; Gracia</strong> te salude personalmente cada día.</p>
+            <div class="form-group" style="margin-bottom:12px;">
+              <label for="user-name-input">Tu nombre</label>
+              <input type="text" id="user-name-input" placeholder="Ej. María, Carlos..." />
+            </div>
+            <button class="btn btn-primary" onclick="saveUserName()">Guardar nombre</button>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:10px;">💾 Respaldo de datos (JSON)</h3>
+            <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">Tus datos se guardan automáticamente en este navegador. Exporta una copia si cambias de celular o computadora.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button class="btn btn-sage" onclick="exportData()">⬇ Exportar datos (JSON)</button>
+              <label class="btn btn-outline" style="margin:0;cursor:pointer;">
+                ⬆ Importar datos (JSON)
+                <input type="file" accept=".json" style="display:none;" onchange="importData(event)" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="border-color:rgba(184,74,74,0.3);">
+          <h3 style="color:var(--danger);margin-bottom:8px;">⚠ Zona de reinicio</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px;">Esta acción borrará tus actividades y objetivos actuales y restaurará el estado limpio con los ejemplos iniciales.</p>
+          <button class="btn btn-danger" onclick="resetAllData()">Reiniciar datos</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav">
+    <button class="active" data-tab="inicio" onclick="switchTab('inicio')"><span>☀️</span>Inicio</button>
+    <button data-tab="semanal" onclick="switchTab('semanal')"><span>📋</span>Semana</button>
+    <button data-tab="mensual" onclick="switchTab('mensual')"><span>📅</span>Mes</button>
+    <button data-tab="objetivos" onclick="switchTab('objetivos')"><span>🎯</span>Metas</button>
+    <button data-tab="ajustes" onclick="switchTab('ajustes')"><span>⚙️</span>Ajustes</button>
+  </nav>
+
+  <!-- Modal para Día (Calendario / Semanal) -->
+  <div class="modal-backdrop" id="day-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-day-title">Actividades del día</h3>
+          <p style="font-size:12.5px;color:var(--muted);" id="modal-day-date"></p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="closeDayModal()">✕</button>
+      </div>
+
+      <div id="modal-tasks-list" class="task-list" style="margin-bottom:18px;"></div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
+
+      <h4 style="margin-bottom:10px;">Agregar actividad a esta fecha</h4>
+      <form onsubmit="handleModalTaskSubmit(event)">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="m-title">Título *</label>
+            <input type="text" id="m-title" required placeholder="Ej. Reunión o lectura bíblica" />
+          </div>
+          <div class="form-group">
+            <label for="m-time">Hora</label>
+            <input type="time" id="m-time" />
+          </div>
+          <div class="form-group">
+            <label for="m-category">Categoría</label>
+            <select id="m-category">
+              <option value="Personal">Personal</option>
+              <option value="Trabajo/Negocio">Trabajo/Negocio</option>
+              <option value="Familia">Familia</option>
+              <option value="Salud">Salud</option>
+              <option value="Espiritual">Espiritual</option>
+              <option value="Finanzas">Finanzas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="m-priority">Prioridad</label>
+            <select id="m-priority">
+              <option value="Alta">Alta</option>
+              <option value="Media" selected>Media</option>
+              <option value="Baja">Baja</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:12px;width:100%;">Agregar a este día</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // BASE DE DATOS INTEGRADA: 35 VERSÍCULOS BÍBLICOS (7 CATEGORÍAS x 5)
+    // =========================================================================
+    const VERSES = [
+      // Fidelidad (5)
+      { cat: "Fidelidad", ref: "Lucas 16:10", text: "El que es fiel en lo muy poco, también en lo más es fiel; y el que en lo muy poco es injusto, también en lo más es injusto." },
+      { cat: "Fidelidad", ref: "Gálatas 6:9", text: "No nos cansemos, pues, de hacer bien; porque a su tiempo segaremos, si no desmayamos." },
+      { cat: "Fidelidad", ref: "Proverbios 28:20", text: "El hombre de verdad tendrá muchas bendiciones; mas el que se apresura a enriquecerse no será sin culpa." },
+      { cat: "Fidelidad", ref: "1 Corintios 4:2", text: "Ahora bien, se requiere de los administradores, que cada uno sea hallado fiel." },
+      { cat: "Fidelidad", ref: "Colosenses 3:23", text: "Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres." },
+
+      // Provisión (5)
+      { cat: "Provisión", ref: "Filipenses 4:19", text: "Mi Dios, pues, suplirá todo lo que os falta conforme a sus riquezas en gloria en Cristo Jesús." },
+      { cat: "Provisión", ref: "Salmos 23:1", text: "Jehová es mi pastor; nada me faltará." },
+      { cat: "Provisión", ref: "Malaquías 3:10", text: "Traed todos los diezmos al alfolí y haya alimento en mi casa; y probadme ahora en esto, dice Jehová de los ejércitos, si no os abriré las ventanas de los cielos." },
+      { cat: "Provisión", ref: "Mateo 6:33", text: "Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas." },
+      { cat: "Provisión", ref: "Salmos 37:25", text: "Joven fui, y he envejecido, y no he visto justo desamparado, ni su descendencia que mendigue pan." },
+
+      // Alcance de metas (5)
+      { cat: "Alcance de metas", ref: "Proverbios 21:5", text: "Los pensamientos del diligente ciertamente tienden a la abundancia; mas todo el que se apresura alocadamente, de cierto va a la pobreza." },
+      { cat: "Alcance de metas", ref: "Proverbios 16:3", text: "Encomienda a Jehová tus obras, y tus pensamientos serán afirmados." },
+      { cat: "Alcance de metas", ref: "Habacuc 2:2", text: "Escribe la visión, y declárala en tablas, para que corra el que leyere en ella." },
+      { cat: "Alcance de metas", ref: "Filipenses 3:14", text: "Prosigo a la meta, al premio del supremo llamamiento de Dios en Cristo Jesús." },
+      { cat: "Alcance de metas", ref: "Nehemías 2:20", text: "El Dios de los cielos, él nos prosperará, y nosotros sus siervos nos levantaremos y edificaremos." },
+
+      // Dependencia de Dios (5)
+      { cat: "Dependencia de Dios", ref: "Proverbios 3:5-6", text: "Fíate de Jehová de todo tu corazón, y no te apoyes en tu propia prudencia. Reconócelo en todos tus caminos, y él enderezará tus veredas." },
+      { cat: "Dependencia de Dios", ref: "Juan 15:5", text: "Yo soy la vid, vosotros los pámpanos; el que permanece en mí, y yo en él, éste lleva mucho fruto; porque separados de mí nada podéis hacer." },
+      { cat: "Dependencia de Dios", ref: "Salmos 127:1", text: "Si Jehová no edificare la casa, en vano trabajan los que la edifican; si Jehová no guardare la ciudad, en vano vela la guardia." },
+      { cat: "Dependencia de Dios", ref: "Isaías 41:10", text: "No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré." },
+      { cat: "Dependencia de Dios", ref: "Jeremías 33:3", text: "Clama a mí, y yo te responderé, y te enseñaré cosas grandes y ocultas que tú no conoces." },
+
+      // Autoestima (5)
+      { cat: "Autoestima", ref: "Salmos 139:14", text: "Te alabaré; porque formidables, maravillosas son tus obras; estoy maravillado, y mi alma lo sabe muy bien." },
+      { cat: "Autoestima", ref: "Efesios 2:10", text: "Porque somos hechura suya, creados en Cristo Jesús para buenas obras, las cuales Dios preparó de antemano para que anduviésemos en ellas." },
+      { cat: "Autoestima", ref: "2 Timoteo 1:7", text: "Porque no nos ha dado Dios espíritu de cobardía, sino de poder, de amor y de dominio propio." },
+      { cat: "Autoestima", ref: "Filipenses 4:13", text: "Todo lo puedo en Cristo que me fortalece." },
+      { cat: "Autoestima", ref: "Romanos 8:37", text: "Antes, en todas estas cosas somos más que vencedores por medio de aquel que nos amó." },
+
+      // Valores (5)
+      { cat: "Valores", ref: "Proverbios 11:3", text: "La integridad de los rectos los encaminará; pero destruirá a los pecadores la perversidad de ellos." },
+      { cat: "Valores", ref: "Miqueas 6:8", text: "Oh hombre, él te ha declarado lo que es bueno, y qué pide Jehová de ti: solamente hacer justicia, y amar misericordia, y humillarte ante tu Dios." },
+      { cat: "Valores", ref: "Proverbios 22:1", text: "De más estima es el buen nombre que las muchas riquezas, y la buena fama más que la plata y el oro." },
+      { cat: "Valores", ref: "Gálatas 5:22-23", text: "Mas el fruto del Espíritu es amor, gozo, paz, paciencia, benignidad, bondad, fe, mansedumbre, templanza." },
+      { cat: "Valores", ref: "Efesios 4:32", text: "Antes sed benignos unos con otros, misericordiosos, perdonándoos unos a otros, como Dios también os perdonó a vosotros en Cristo." },
+
+      // Fe (5)
+      { cat: "Fe", ref: "Hebreos 11:1", text: "Es, pues, la fe la certeza de lo que se espera, la convicción de lo que no se ve." },
+      { cat: "Fe", ref: "Marcos 11:24", text: "Por tanto, os digo que todo lo que pidiereis orando, creed que lo recibiréis, y os vendrá." },
+      { cat: "Fe", ref: "Romanos 10:17", text: "Así que la fe es por el oír, y el oír, por la palabra de Dios." },
+      { cat: "Fe", ref: "2 Corintios 5:7", text: "(Porque por fe andamos, no por vista)." },
+      { cat: "Fe", ref: "Santiago 2:17", text: "Así también la fe, si no tiene obras, es muerta en sí misma." }
+    ];
+
+    // =========================================================================
+    // ESTADO Y PERSISTENCIA (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = "rumbo_y_gracia_data_v1";
+
+    function toISODate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    const TODAY_STR = toISODate(new Date());
+
+    function getDefaultState() {
+      const nextMonth = new Date();
+      nextMonth.setMonth(nextMonth.getMonth() + 3);
+      return {
+        userName: "",
+        tasks: [
+          {
+            id: "ex-t1",
+            title: "Devocional matutino y lectura bíblica (ejemplo)",
+            date: TODAY_STR,
+            time: "06:30",
+            category: "Espiritual",
+            priority: "Alta",
+            notes: "Puedes editar o borrar este ejemplo con un clic.",
+            completed: false
+          },
+          {
+            id: "ex-t2",
+            title: "Revisar presupuesto y metas del mes (ejemplo)",
+            date: TODAY_STR,
+            time: "09:00",
+            category: "Finanzas",
+            priority: "Media",
+            notes: "Anotar ingresos y gastos diarios.",
+            completed: false
+          },
+          {
+            id: "ex-t3",
+            title: "Caminar 30 minutos o hacer ejercicio (ejemplo)",
+            date: TODAY_STR,
+            time: "18:00",
+            category: "Salud",
+            priority: "Media",
+            notes: "Cuidar el templo con constancia.",
+            completed: false
+          }
+        ],
+        goals: [
+          {
+            id: "ex-g1",
+            title: "Establecer hábito diario de oración y gratitud (ejemplo)",
+            area: "Espiritual",
+            targetDate: toISODate(nextMonth),
+            prayer: "Señor, ayúdame a buscarte primero cada mañana y a ser fiel en lo poco.",
+            progress: 30
+          },
+          {
+            id: "ex-g2",
+            title: "Construir mi fondo de emergencia inicial (ejemplo)",
+            area: "Finanzas",
+            targetDate: toISODate(nextMonth),
+            prayer: "Gracias Dios por Tu provisión; dame sabiduría y disciplina para administrar bien.",
+            progress: 20
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let weekOffset = 0;
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let modalDateStr = TODAY_STR;
+    let currentVerseIndex = getDailyVerseIndex();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed.tasks || !parsed.goals) return getDefaultState();
+        return parsed;
+      } catch {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.style.display = "none"; }, 2600);
+    }
+
+    // =========================================================================
+    // NAVEGACIÓN
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+      document.getElementById("tab-" + tabId).classList.add("active");
+
+      document.querySelectorAll(".nav-btn, .mobile-nav button").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabId);
+      });
+
+      if (tabId === "inicio") renderHome();
+      if (tabId === "semanal") renderWeekly();
+      if (tabId === "mensual") renderCalendar();
+      if (tabId === "objetivos") renderGoals();
+      if (tabId === "ajustes") renderSettings();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // VERSÍCULOS
+    // =========================================================================
+    function getDailyVerseIndex() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      const dayOfYear = Math.floor((now - start) / 86400000);
+      return dayOfYear % VERSES.length;
+    }
+
+    function renderVerse() {
+      const v = VERSES[currentVerseIndex];
+      document.getElementById("verse-category-badge").textContent = "✦ " + v.cat;
+      document.getElementById("verse-text").textContent = `“${v.text}”`;
+      document.getElementById("verse-ref").textContent = v.ref;
+    }
+
+    function getFilteredVerseIndices() {
+      const cat = document.getElementById("verse-filter").value;
+      if (cat === "Todas") return VERSES.map((_, i) => i);
+      return VERSES.map((v, i) => (v.cat === cat ? i : -1)).filter(i => i >= 0);
+    }
+
+    function filterVerseByCategory() {
+      const indices = getFilteredVerseIndices();
+      if (indices.length > 0) {
+        currentVerseIndex = indices[0];
+        renderVerse();
+      }
+    }
+
+    function nextRandomVerse() {
+      const indices = getFilteredVerseIndices();
+      if (indices.length <= 1) return;
+      let next = currentVerseIndex;
+      while (next === currentVerseIndex) {
+        next = indices[Math.floor(Math.random() * indices.length)];
+      }
+      currentVerseIndex = next;
+      renderVerse();
+    }
+
+    // =========================================================================
+    // INICIO / PLAN DIARIO
+    // =========================================================================
+    function renderHome() {
+      const hour = new Date().getHours();
+      let greet = hour < 12 ? "¡Buenos días" : hour < 19 ? "¡Buenas tardes" : "¡Buenas noches";
+      greet += state.userName ? `, ${state.userName}!` : "!";
+      document.getElementById("greeting-text").textContent = greet;
+
+      const dateFormatted = new Date().toLocaleDateString("es-ES", {
+        weekday: "long", year: "numeric", month: "long", day: "numeric"
+      });
+      document.getElementById("current-date-text").textContent =
+        dateFormatted.charAt(0).toUpperCase() + dateFormatted.slice(1);
+
+      if (!document.getElementById("edit-task-id").value && !document.getElementById("task-date").value) {
+        document.getElementById("task-date").value = TODAY_STR;
+      }
+
+      renderVerse();
+
+      const todayTasks = state.tasks
+        .filter(t => t.date === TODAY_STR)
+        .sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
+
+      const done = todayTasks.filter(t => t.completed).length;
+      const total = todayTasks.length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      document.getElementById("today-summary-badge").textContent = `${done} / ${total} completadas`;
+      document.getElementById("daily-pct-label").textContent = `${pct}%`;
+      document.getElementById("daily-progress-fill").style.width = `${pct}%`;
+
+      const listEl = document.getElementById("today-tasks-list");
+      if (todayTasks.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">No hay actividades registradas para hoy. ¡Agrega la primera arriba!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = todayTasks.map(t => `
+        <div class="task-item ${t.completed ? "completed" : ""}">
+          <input type="checkbox" class="task-check" ${t.completed ? "checked" : ""} onchange="toggleTask('${t.id}')" />
+          <div class="task-body">
+            <div class="task-title">${escapeHtml(t.title)}</div>
+            <div class="task-meta">
+              ${t.time ? `<span>🕒 ${t.time}</span>` : ""}
+              <span class="tag tag-cat">${escapeHtml(t.category)}</span>
+              <span class="tag tag-${t.priority}">${t.priority}</span>
+            </div>
+            ${t.notes ? `<div class="task-notes">${escapeHtml(t.notes)}</div>` : ""}
+          </div>
+          <div class="task-actions">
+            <button class="btn btn-outline btn-sm" title="Editar" onclick="editTask('${t.id}')">✏️</button>
+            <button class="btn btn-danger btn-sm" title="Eliminar" onclick="deleteTask('${t.id}')">🗑️</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function handleTaskSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById("edit-task-id").value;
+      const payload = {
+        title: document.getElementById("task-title").value.trim(),
+        date: document.getElementById("task-date").value || TODAY_STR,
+        time: document.getElementById("task-time").value,
+        category: document.getElementById("task-category").value,
+        priority: document.getElementById("task-priority").value,
+        notes: document.getElementById("task-notes").value.trim()
+      };
+      if (!payload.title) return;
+
+      if (editId) {
+        const idx = state.tasks.findIndex(t => t.id === editId);
+        if (idx >= 0) {
+          state.tasks[idx] = { ...state.tasks[idx], ...payload };
+          showToast("Actividad actualizada");
+        }
+        cancelEditTask();
+      } else {
+        state.tasks.push({
+          id: "t-" + Date.now() + Math.random().toString(36).slice(2, 6),
+          ...payload,
+          completed: false
+        });
+        showToast("Actividad agregada");
+        document.getElementById("task-form").reset();
+        document.getElementById("task-date").value = TODAY_STR;
+      }
+      saveState();
+      renderHome();
+    }
+
+    function editTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      document.getElementById("edit-task-id").value = t.id;
+      document.getElementById("task-title").value = t.title;
+      document.getElementById("task-date").value = t.date;
+      document.getElementById("task-time").value = t.time || "";
+      document.getElementById("task-category").value = t.category;
+      document.getElementById("task-priority").value = t.priority;
+      document.getElementById("task-notes").value = t.notes || "";
+      document.getElementById("task-submit-btn").textContent = "Actualizar actividad";
+      document.getElementById("task-cancel-btn").style.display = "inline-flex";
+      document.getElementById("task-title").focus();
+      window.scrollTo({ top: 180, behavior: "smooth" });
+    }
+
+    function cancelEditTask() {
+      document.getElementById("edit-task-id").value = "";
+      document.getElementById("task-form").reset();
+      document.getElementById("task-date").value = TODAY_STR;
+      document.getElementById("task-submit-btn").textContent = "Guardar actividad";
+      document.getElementById("task-cancel-btn").style.display = "none";
+    }
+
+    function toggleTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.completed = !t.completed;
+      saveState();
+      renderHome();
+      if (document.getElementById("tab-semanal").classList.contains("active")) renderWeekly();
+      if (document.getElementById("tab-mensual").classList.contains("active")) renderCalendar();
+      if (document.getElementById("day-modal").classList.contains("open")) renderModalTasks();
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(x => x.id !== id);
+      saveState();
+      showToast("Actividad eliminada");
+      renderHome();
+      if (document.getElementById("tab-semanal").classList.contains("active")) renderWeekly();
+      if (document.getElementById("tab-mensual").classList.contains("active")) renderCalendar();
+      if (document.getElementById("day-modal").classList.contains("open")) renderModalTasks();
+    }
+
+    // =========================================================================
+    // SEMANAL
+    // =========================================================================
+    function getMondayOfWeek(offset) {
+      const d = new Date();
+      const day = d.getDay(); // 0=Dom, 1=Lun...
+      const diff = (day === 0 ? -6 : 1 - day) + offset * 7;
+      d.setDate(d.getDate() + diff);
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }
+
+    function shiftWeek(delta) { weekOffset += delta; renderWeekly(); }
+    function resetWeek() { weekOffset = 0; renderWeekly(); }
+
+    function renderWeekly() {
+      const monday = getMondayOfWeek(weekOffset);
+      const sunday = new Date(monday);
+      sunday.setDate(monday.getDate() + 6);
+
+      const opts = { day: "numeric", month: "short" };
+      document.getElementById("week-range-label").textContent =
+        `${monday.toLocaleDateString("es-ES", opts)} – ${sunday.toLocaleDateString("es-ES", { ...opts, year: "numeric" })}`;
+
+      const dayNames = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+      let totalW = 0, doneW = 0;
+
+      const html = dayNames.map((name, i) => {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + i);
+        const iso = toISODate(d);
+        const isToday = iso === TODAY_STR;
+        const tasks = state.tasks
+          .filter(t => t.date === iso)
+          .sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
+
+        totalW += tasks.length;
+        doneW += tasks.filter(t => t.completed).length;
+
+        return `
+          <div class="day-col ${isToday ? "today" : ""}">
+            <div class="day-col-header">
+              <div>
+                <div class="day-col-title">${name} ${isToday ? "· Hoy" : ""}</div>
+                <div class="day-col-date">${d.toLocaleDateString("es-ES", { day: "numeric", month: "short" })}</div>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="openDayModal('${iso}')">+</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              ${tasks.length === 0
+                ? `<span style="font-size:12px;color:var(--muted);">Sin actividades</span>`
+                : tasks.map(t => `
+                  <label class="mini-task ${t.completed ? "done" : ""}" style="text-transform:none;font-weight:500;cursor:pointer;margin:0;">
+                    <input type="checkbox" ${t.completed ? "checked" : ""} onchange="toggleTask('${t.id}')" style="width:auto;accent-color:var(--sage);" />
+                    <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.time ? `<b>${t.time}</b> ` : ""}${escapeHtml(t.title)}</span>
+                  </label>
+                `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("week-grid").innerHTML = html;
+      document.getElementById("week-total-count").textContent = totalW;
+      document.getElementById("week-done-count").textContent = doneW;
+      document.getElementById("week-pending-count").textContent = totalW - doneW;
+    }
+
+    // =========================================================================
+    // MENSUAL (CALENDARIO)
+    // =========================================================================
+    function shiftMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const title = new Date(calYear, calMonth, 1).toLocaleDateString("es-ES", {
+        month: "long", year: "numeric"
+      });
+      document.getElementById("cal-month-title").textContent = title;
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay(); // 0=Dom
+      const leadingEmpties = firstDay === 0 ? 6 : firstDay - 1;
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+      let cells = "";
+      for (let i = 0; i < leadingEmpties; i++) {
+        cells += `<div class="cal-day empty"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const tasks = state.tasks.filter(t => t.date === iso);
+        const isToday = iso === TODAY_STR;
+        const dots = tasks.slice(0, 4).map(t => `<span class="cal-dot ${t.completed ? "done" : ""}"></span>`).join("");
+
+        cells += `
+          <div class="cal-day ${isToday ? "today" : ""}" onclick="openDayModal('${iso}')">
+            <span class="cal-day-num">${day}</span>
+            <div class="cal-dots">${dots}</div>
+          </div>
+        `;
+      }
+
+      document.getElementById("cal-days-grid").innerHTML = cells;
+    }
+
+    // =========================================================================
+    // MODAL DE DÍA
+    // =========================================================================
+    function openDayModal(iso) {
+      modalDateStr = iso;
+      const [y, m, d] = iso.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      document.getElementById("modal-day-date").textContent =
+        dt.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      document.getElementById("day-modal").classList.add("open");
+      renderModalTasks();
+    }
+
+    function closeDayModal() {
+      document.getElementById("day-modal").classList.remove("open");
+    }
+
+    function renderModalTasks() {
+      const tasks = state.tasks
+        .filter(t => t.date === modalDateStr)
+        .sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
+      const el = document.getElementById("modal-tasks-list");
+      if (tasks.length === 0) {
+        el.innerHTML = `<div class="empty-state" style="padding:12px;">No hay actividades para esta fecha.</div>`;
+        return;
+      }
+      el.innerHTML = tasks.map(t => `
+        <div class="task-item ${t.completed ? "completed" : ""}" style="padding:10px 12px;">
+          <input type="checkbox" class="task-check" ${t.completed ? "checked" : ""} onchange="toggleTask('${t.id}')" />
+          <div class="task-body">
+            <div class="task-title" style="font-size:14px;">${escapeHtml(t.title)}</div>
+            <div class="task-meta">
+              ${t.time ? `<span>🕒 ${t.time}</span>` : ""}
+              <span class="tag tag-cat">${escapeHtml(t.category)}</span>
+            </div>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="deleteTask('${t.id}')">🗑️</button>
+        </div>
+      `).join("");
+    }
+
+    function handleModalTaskSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById("m-title").value.trim();
+      if (!title) return;
+      state.tasks.push({
+        id: "t-" + Date.now() + Math.random().toString(36).slice(2, 6),
+        title,
+        date: modalDateStr,
+        time: document.getElementById("m-time").value,
+        category: document.getElementById("m-category").value,
+        priority: document.getElementById("m-priority").value,
+        notes: "",
+        completed: false
+      });
+      saveState();
+      e.target.reset();
+      showToast("Actividad agregada al " + modalDateStr);
+      renderModalTasks();
+      renderCalendar();
+      renderWeekly();
+      renderHome();
+    }
+
+    // =========================================================================
+    // OBJETIVOS EN FE
+    // =========================================================================
+    function renderGoals() {
+      const grid = document.getElementById("goals-grid");
+      if (state.goals.length === 0) {
+        grid.innerHTML = `<div class="card empty-state" style="grid-column:1/-1;">Aún no tienes objetivos registrados. ¡Escribe tu primera meta en fe arriba!</div>`;
+        return;
+      }
+
+      grid.innerHTML = state.goals.map(g => `
+        <div class="goal-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+            <div>
+              <span class="tag tag-cat">${escapeHtml(g.area)}</span>
+              <h3 style="margin-top:6px;font-size:17px;">${escapeHtml(g.title)}</h3>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">Fecha meta: ${g.targetDate}</div>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="deleteGoal('${g.id}')">🗑️</button>
+          </div>
+          ${g.prayer ? `<div class="goal-prayer">“${escapeHtml(g.prayer)}”</div>` : ""}
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>Progreso</span>
+              <span id="goal-pct-${g.id}" style="color:var(--sage);">${g.progress}%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill ${g.progress === 100 ? "gold" : ""}" id="goal-bar-${g.id}" style="width:${g.progress}%;"></div>
+            </div>
+            <div class="range-row" style="margin-top:8px;">
+              <input type="range" min="0" max="100" step="5" value="${g.progress}" oninput="updateGoalProgress('${g.id}', this.value)" />
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function handleGoalSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById("goal-title").value.trim();
+      if (!title) return;
+      state.goals.push({
+        id: "g-" + Date.now() + Math.random().toString(36).slice(2, 6),
+        title,
+        area: document.getElementById("goal-area").value,
+        targetDate: document.getElementById("goal-date").value,
+        prayer: document.getElementById("goal-prayer").value.trim(),
+        progress: 0
+      });
+      saveState();
+      e.target.reset();
+      showToast("Objetivo en fe guardado");
+      renderGoals();
+    }
+
+    function updateGoalProgress(id, val) {
+      const g = state.goals.find(x => x.id === id);
+      if (!g) return;
+      g.progress = Number(val);
+      saveState();
+      document.getElementById("goal-pct-" + id).textContent = `${g.progress}%`;
+      const bar = document.getElementById("goal-bar-" + id);
+      bar.style.width = `${g.progress}%`;
+      bar.classList.toggle("gold", g.progress === 100);
+    }
+
+    function deleteGoal(id) {
+      state.goals = state.goals.filter(x => x.id !== id);
+      saveState();
+      showToast("Objetivo eliminado");
+      renderGoals();
+    }
+
+    // =========================================================================
+    // AJUSTES Y RESPALDO (JSON)
+    // =========================================================================
+    function renderSettings() {
+      document.getElementById("user-name-input").value = state.userName || "";
+    }
+
+    function saveUserName() {
+      state.userName = document.getElementById("user-name-input").value.trim();
+      saveState();
+      showToast("Nombre guardado");
+      renderHome();
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `rumbo_y_gracia_respaldo_${TODAY_STR}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("Respaldo JSON descargado");
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed.tasks) || !Array.isArray(parsed.goals)) {
+            throw new Error("Formato inválido");
+          }
+          state = {
+            userName: parsed.userName || "",
+            tasks: parsed.tasks,
+            goals: parsed.goals
+          };
+          saveState();
+          showToast("Datos importados correctamente");
+          renderHome();
+          renderSettings();
+        } catch {
+          alert("El archivo JSON no tiene el formato válido de Rumbo & Gracia.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function resetAllData() {
+      if (!confirm("¿Segura que deseas reiniciar todos los datos de Rumbo & Gracia? Se restaurarán los ejemplos iniciales.")) {
+        return;
+      }
+      state = getDefaultState();
+      saveState();
+      showToast("Datos reiniciados");
+      renderHome();
+      renderSettings();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Cerrar modal al hacer clic fuera
+    document.getElementById("day-modal").addEventListener("click", (e) => {
+      if (e.target.id === "day-modal") closeDayModal();
+    });
+
+    // Inicializar
+    document.getElementById("task-date").value = TODAY_STR;
+    renderHome();
+  </script>
+</body>
+</html>
