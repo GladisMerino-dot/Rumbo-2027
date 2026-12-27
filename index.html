@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rumbo &amp; Gracia — Ordena tu vida, fortalece tu fe, alcanza tus metas</title>
+  <title>Rumbo 2027 — Ordena tu vida, fortalece tu fe, alcanza tus metas</title>
+  <link rel="icon" type="image/png" href="icono.png" />
+  <link rel="apple-touch-icon" href="icono.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
@@ -756,9 +758,9 @@
   <!-- Mobile Top Header -->
   <header class="mobile-header">
     <div style="display:flex;align-items:center;gap:10px;">
-      <div class="brand-mark" style="width:34px;height:34px;font-size:14px;">R&amp;G</div>
+      <div class="brand-mark" style="width:34px;height:34px;font-size:14px;">R27</div>
       <div>
-        <div style="font-weight:700;font-size:15px;line-height:1.1;">Rumbo &amp; Gracia</div>
+        <div style="font-weight:700;font-size:15px;line-height:1.1;">Rumbo 2027</div>
         <div style="font-size:10px;opacity:0.8;">Ordena tu vida · Fortalece tu fe</div>
       </div>
     </div>
@@ -769,9 +771,9 @@
     <!-- Desktop Sidebar -->
     <aside class="sidebar">
       <div class="brand">
-        <div class="brand-mark">R&amp;G</div>
+        <div class="brand-mark">R27</div>
         <div class="brand-text">
-          <h1>Rumbo &amp; Gracia</h1>
+          <h1>Rumbo 2027</h1>
           <p>Ordena tu vida, fortalece tu fe, alcanza tus metas</p>
         </div>
       </div>
@@ -1031,7 +1033,7 @@
         <div class="grid-2">
           <div class="card">
             <h3 style="margin-bottom:10px;">👤 Personalización</h3>
-            <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px;">Escribe tu nombre para que <strong>Rumbo &amp; Gracia</strong> te salude personalmente cada día.</p>
+            <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px;">Escribe tu nombre para que <strong>Rumbo 2027</strong> te salude personalmente cada día.</p>
             <div class="form-group" style="margin-bottom:12px;">
               <label for="user-name-input">Tu nombre</label>
               <input type="text" id="user-name-input" placeholder="Ej. María, Carlos..." />
@@ -1746,7 +1748,7 @@
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `rumbo_y_gracia_respaldo_${TODAY_STR}.json`;
+      a.download = `rumbo_2027_respaldo_${TODAY_STR}.json`;
       a.click();
       URL.revokeObjectURL(a.href);
       showToast("Respaldo JSON descargado");
@@ -1772,7 +1774,7 @@
           renderHome();
           renderSettings();
         } catch {
-          alert("El archivo JSON no tiene el formato válido de Rumbo & Gracia.");
+          alert("El archivo JSON no tiene el formato válido de Rumbo 2027.");
         }
       };
       reader.readAsText(file);
@@ -1780,7 +1782,7 @@
     }
 
     function resetAllData() {
-      if (!confirm("¿Segura que deseas reiniciar todos los datos de Rumbo & Gracia? Se restaurarán los ejemplos iniciales.")) {
+      if (!confirm("¿Segura que deseas reiniciar todos los datos de Rumbo 2027? Se restaurarán los ejemplos iniciales.")) {
         return;
       }
       state = getDefaultState();
